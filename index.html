@@ -70,6 +70,9 @@ h3{font-size:clamp(1.15rem,1.8vw,1.4rem);font-stretch:110%;font-weight:800;lette
 .wrap{width:min(100% - 32px,var(--max));margin-inline:auto}
 section{padding:clamp(72px,9vw,128px) 0;position:relative}
 [id]{scroll-margin-top:84px}
+/* ao clicar no menu, o título da seção para logo abaixo do cabeçalho (desconta o respiro do topo da seção) */
+section[id]{scroll-margin-top:calc(var(--hdr,84px) + 35px - clamp(72px,9vw,128px))}
+@media(max-width:800px){section[id]{scroll-margin-top:calc(var(--hdr,84px) - 1px - clamp(72px,9vw,128px))}}
 .red{color:var(--red)}
 .sig{color:var(--signal)}
 .tag{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--signal)}
@@ -409,7 +412,7 @@ footer{background:#060607;color:var(--mute);padding:3.5rem 0 3rem;font-size:.9re
 /* ============================================================
    TEMA PRATA (igual ao fundo da logo)
    ============================================================ */
-body{background:var(--silver) fixed;background-color:#DCDCDC}
+body{background:#fff}
 h1,h2,h3,h4{color:var(--navy)}
 .logo img{height:52px;width:auto;filter:drop-shadow(0 3px 6px rgba(31,61,106,.22))}
 @media(max-width:520px){.logo img{height:40px}}
@@ -417,12 +420,12 @@ h1,h2,h3,h4{color:var(--navy)}
 .hero-logo{display:block;width:min(100%,500px);height:auto;margin-bottom:1.6rem;filter:drop-shadow(0 14px 22px rgba(31,61,106,.28))}
 @media(max-width:920px){.hero-logo{width:min(100%,420px);margin-inline:auto}}
 .calc-in{align-items:start}
-header{background:rgba(238,238,238,.72)}
-header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rgba(31,61,106,.6)}
+header{background:var(--silver);border-bottom:1px solid rgba(31,61,106,.12)}
+header.scrolled{background:var(--silver);box-shadow:0 10px 30px -18px rgba(31,61,106,.55)}
 .nav ul a:hover{color:var(--red)}
 .burger span::before,.burger span::after,.burger span{background:var(--navy)}
 .menu-open .burger span{background:transparent}
-.mmenu{background:#EDEDED}
+.mmenu{background:#fff}
 .mmenu a{color:var(--navy)}
 .live{background:rgba(255,255,255,.5)}
 .live.on{color:#0F6B38}
@@ -456,7 +459,7 @@ header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rg
 .svc.big:hover .ic{background:var(--red)}
 .extras span{color:var(--txt);background:rgba(255,255,255,.6)}
 
-.diag,.reviews,.stores{background:rgba(255,255,255,.4)}
+.diag,.reviews,.stores{background:#fff}
 .sym{background:#fff;color:var(--txt)}
 .sym[aria-pressed="true"]{background:rgba(227,22,28,.07)}
 .result{background:var(--navy);color:#fff;box-shadow:0 30px 60px -36px rgba(31,61,106,.8)}
@@ -467,7 +470,7 @@ header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rg
 .result li svg{color:#FF8A8D}
 .result .note{color:#9DAACC}
 
-.calc{background:rgba(255,255,255,.55)}
+.calc{background:#fff}
 .calc-card{border-color:var(--line)}
 .decode div{background:#F1F2F5}
 .calc-out{background:var(--navy)}
@@ -507,7 +510,7 @@ header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rg
 .final .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 
 /* rodapé prata, como o fundo da logo */
-footer{background:rgba(255,255,255,.5);color:var(--mute);border-top:4px solid var(--navy)}
+footer{background:#fff;color:var(--mute);border-top:4px solid var(--navy)}
 .foot h4{color:var(--navy)}
 .foot .logo img{height:64px}
 .foot a:hover{color:var(--red)}
@@ -515,7 +518,7 @@ footer{background:rgba(255,255,255,.5);color:var(--mute);border-top:4px solid va
 
 .to-top{background:#fff;color:var(--navy)}
 .to-top:hover{color:#fff}
-@media(max-width:800px){.mbar{background:rgba(242,242,242,.95)}}
+@media(max-width:800px){.mbar{background:rgba(255,255,255,.96)}}
 </style>
 </head>
 <body>
@@ -1255,6 +1258,8 @@ if(suave){
 
 /* ============ HEADER, PROGRESSO, TOPO ============ */
 const header = document.querySelector('header');
+const medirHeader = ()=>document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px');
+medirHeader(); addEventListener('resize', medirHeader);
 const toTop = document.querySelector('.to-top');
 const prog = document.querySelector('.progress');
 addEventListener('scroll', ()=>{
