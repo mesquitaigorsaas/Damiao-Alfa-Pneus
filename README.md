@@ -56,7 +56,7 @@ O formulário de agendamento mostra só os horários livres e reserva na hora.
 ## Confirmar com o cliente antes de publicar
 
 1. Se o WhatsApp (35) 98871-7282 atende as **duas** lojas (a Loja 2 só tem telefone fixo público).
-2. **Logo**: `assets/logo.png` é o arquivo original; o site usa `assets/logo-transparente.png` (sem fundo, margens cortadas) no topo, em destaque no início da página e no rodapé.
+2. **Logo**: `assets/logo.png` é o arquivo original; o site usa `assets/logo-transparente.png` (sem fundo, margens cortadas) no topo e no rodapé.
 3. **Fotos reais** das lojas e da equipe deixam a página ainda mais forte.
 4. **E-mail** alfapneusmg@hotmail.com (citado no Facebook e no Portal da Transparência).
 5. **Domínio**: troque `damiaoalfapneus.com.br` no canonical e nas tags `og:`.
