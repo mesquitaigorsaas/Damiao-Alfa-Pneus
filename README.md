@@ -22,7 +22,7 @@ As duas frases de avaliação na página foram copiadas do Google Maps.
 
 ## Diferenciais da página (para a apresentação de venda)
 
-1. **Roda 3D animada** que gira mais rápido quando a pessoa rola a página.
+1. **Selos do Grupo Damião em órbita**: o selo do grupo fica parado no centro e as 6 empresas giram em volta no sentido horário (mais rápido quando a pessoa rola a página).
 2. **"Aberto agora" ao vivo**, calculado pelo horário de Brasília.
 3. **Diagnóstico rápido**: a pessoa toca no sintoma e vê o serviço indicado, com a mensagem pronta para o WhatsApp.
 4. **Calculadora de medidas de pneu**: compara a medida original com a nova e mostra diâmetro, diferença em % e erro do velocímetro.
