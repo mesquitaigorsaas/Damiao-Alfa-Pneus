@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de Agendamentos — Damião Alfa Pneus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D6A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23E52521' stroke-width='9' stroke-dasharray='5 3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F3D6A;--txt:#17305A;--mute:#4F5766;--mute-2:#7E8592;
+  --red:#E3161C;--red-2:#B80F14;--ok:#18A558;--warn:#C27C00;
+  --line:rgba(31,61,106,.12);--line-2:rgba(31,61,106,.24);--soft:#F3F4F6;
+  --silver:linear-gradient(118deg,#F8F8F8 0%,#E6E6E6 38%,#D2D2D2 72%,#BFBFBF 100%);
+  --disp:'Archivo',Impact,sans-serif;--sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:#fff;color:var(--txt);font-size:16px;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;font-family:var(--disp);font-stretch:112%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;color:var(--navy);line-height:1}
+.wrap{width:min(100% - 32px,1100px);margin-inline:auto}
+header{background:var(--silver);border-bottom:4px solid var(--navy)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+header img{height:44px;width:auto}
+header .who{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;border:1.5px solid transparent;padding:.65rem 1.1rem;font-weight:700;font-size:.9rem;line-height:1.1;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{border-color:var(--line-2);background:#fff;color:var(--navy)}.btn-ghost:hover{border-color:var(--navy)}
+.btn-sm{padding:.45rem .8rem;font-size:.82rem}
+.btn:disabled{opacity:.5;cursor:wait}
+main{padding:1.6rem 0 4rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem;box-shadow:0 20px 40px -34px rgba(31,61,106,.6)}
+label.lb{display:block;font-weight:600;font-size:.8rem;margin-bottom:.35rem;color:var(--txt)}
+input,select{width:100%;padding:.7rem .85rem;border-radius:10px;border:1.5px solid var(--line-2);background:#fff;color:var(--txt)}
+input:focus,select:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 4px rgba(227,22,28,.15)}
+
+/* login */
+.login{max-width:420px;margin:8vh auto 0;text-align:center}
+.login h1{font-size:1.7rem;margin:.6rem 0 .5rem}
+.login p{color:var(--mute);font-size:.92rem}
+.login form{margin-top:1.4rem;display:grid;gap:.8rem;text-align:left}
+.login input{text-transform:uppercase;letter-spacing:.12em;font-weight:700;text-align:center;font-size:1.1rem}
+.err{color:var(--red);font-size:.86rem;font-weight:600;min-height:1.2em}
+
+/* barra de filtros */
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:1.2rem}
+.bar .grp{display:flex;gap:.35rem;flex-wrap:wrap}
+.bar .grp button{border:1.5px solid var(--line-2);background:#fff;color:var(--navy);border-radius:999px;padding:.55rem .9rem;font-weight:700;font-size:.85rem}
+.bar .grp button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bar .f{min-width:150px}
+.bar .sp{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.2rem}
+.stats div{background:var(--soft);border-radius:14px;padding:.85rem 1rem}
+.stats b{display:block;font-family:var(--disp);font-stretch:112%;font-weight:850;font-size:1.7rem;line-height:1;color:var(--navy)}
+.stats span{font-size:.78rem;color:var(--mute)}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+
+/* lista */
+.dia{margin-top:1.4rem}
+.dia h2{font-size:1.05rem;padding-bottom:.6rem;border-bottom:2px solid var(--line);margin-bottom:.7rem}
+.ag{display:grid;grid-template-columns:92px 1fr auto;gap:1rem;align-items:center;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.55rem;background:#fff}
+.ag .hr{font-family:var(--disp);font-stretch:110%;font-weight:850;font-size:1.25rem;color:var(--navy);line-height:1}
+.ag .hr small{display:block;font-family:var(--sans);font-weight:500;font-size:.74rem;color:var(--mute-2);margin-top:.25rem}
+.ag .inf b{display:block}
+.ag .inf span{display:block;font-size:.86rem;color:var(--mute)}
+.ag .inf b .loja-tag,.ag .inf b .st{display:inline-block;font-size:.7rem;color:inherit}
+.ag .inf b .loja-tag{color:#fff}
+.ag .inf em{font-style:normal;font-size:.82rem;color:var(--mute-2);display:block;margin-top:.15rem}
+.ag .acts{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.ag.cancelado{opacity:.55}
+.ag.cancelado .inf b{text-decoration:line-through}
+.st{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;margin-left:.4rem;vertical-align:middle}
+.st.pendente{background:rgba(194,124,0,.14);color:var(--warn)}
+.st.confirmado{background:rgba(24,165,88,.14);color:#0F6B38}
+.st.concluido{background:rgba(31,61,106,.12);color:var(--navy)}
+.st.cancelado{background:rgba(227,22,28,.12);color:var(--red)}
+.loja-tag{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;background:var(--navy);border-radius:6px;padding:.1rem .4rem;margin-right:.35rem}
+.loja-tag.l2{background:var(--red)}
+.vazio{color:var(--mute);text-align:center;padding:2.5rem 1rem;border:1.5px dashed var(--line-2);border-radius:14px;margin-top:1rem}
+@media(max-width:720px){.ag{grid-template-columns:70px 1fr}.ag .acts{grid-column:1/-1;justify-content:flex-start}}
+
+/* bloqueios */
+details.blq{margin-top:2.2rem}
+details.blq summary{cursor:pointer;font-family:var(--disp);font-stretch:112%;font-weight:850;text-transform:uppercase;color:var(--navy);font-size:1.05rem;list-style:none}
+details.blq summary::-webkit-details-marker{display:none}
+details.blq summary::after{content:" +";color:var(--red)}
+details.blq[open] summary::after{content:" −"}
+.blq-form{display:grid;grid-template-columns:1fr 1fr .7fr .7fr 1.4fr auto;gap:.6rem;align-items:end;margin-top:1rem}
+@media(max-width:860px){.blq-form{grid-template-columns:1fr 1fr}.blq-form .full{grid-column:1/-1}}
+.blq-list{margin-top:1rem;display:grid;gap:.45rem}
+.blq-list div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.65rem .9rem;background:var(--soft);border-radius:12px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.75rem 1.2rem;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);z-index:10}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="assets/logo-transparente.png" alt="Damião Alfa Pneus" width="313" height="66">
+    <div class="who" id="who" hidden><span id="upd">—</span><button class="btn btn-ghost btn-sm" id="sair" type="button">Sair</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LOGIN -->
+  <section class="login card" id="tela-login">
+    <h1>Painel da loja</h1>
+    <p>Digite o código de acesso para ver e gerenciar os agendamentos.</p>
+    <form id="f-login" autocomplete="off">
+      <div><label class="lb" for="pin">Código de acesso</label><input id="pin" name="pin" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="24" autocapitalize="characters" spellcheck="false"></div>
+      <div class="err" id="login-err" role="alert"></div>
+      <button class="btn btn-red" type="submit" id="btn-entrar">Entrar</button>
+    </form>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="tela-painel" hidden>
+    <div class="bar">
+      <div class="grp" id="periodo">
+        <button type="button" data-p="hoje" aria-pressed="true">Hoje</button>
+        <button type="button" data-p="amanha" aria-pressed="false">Amanhã</button>
+        <button type="button" data-p="semana" aria-pressed="false">7 dias</button>
+        <button type="button" data-p="mes" aria-pressed="false">30 dias</button>
+      </div>
+      <div class="f"><label class="lb" for="f-dia">Ou escolha o dia</label><input type="date" id="f-dia"></div>
+      <div class="f"><label class="lb" for="f-loja">Loja</label><select id="f-loja"><option value="0">As duas lojas</option><option value="1">Loja 1 · São Lucas</option><option value="2">Loja 2 · São Carlos</option></select></div>
+      <div class="f"><label class="lb" for="f-st">Situação</label><select id="f-st"><option value="ativos">Pendentes e confirmados</option><option value="todos">Todos</option><option value="pendente">Só pendentes</option><option value="cancelado">Só cancelados</option></select></div>
+      <div class="sp"></div>
+      <button class="btn btn-ghost" type="button" id="atualizar">Atualizar</button>
+    </div>
+
+    <div class="stats">
+      <div><b id="n-total">0</b><span>agendamentos no período</span></div>
+      <div><b id="n-pend">0</b><span>aguardando confirmação</span></div>
+      <div><b id="n-conf">0</b><span>confirmados</span></div>
+      <div><b id="n-l1">0 / 0</b><span>Loja 1 / Loja 2</span></div>
+    </div>
+
+    <div id="lista"></div>
+
+    <details class="blq card" id="blq">
+      <summary>Bloquear horários (almoço estendido, feriado, rampa parada…)</summary>
+      <form class="blq-form" id="f-blq">
+        <div><label class="lb" for="b-loja">Loja</label><select id="b-loja"><option value="">As duas</option><option value="1">Loja 1</option><option value="2">Loja 2</option></select></div>
+        <div><label class="lb" for="b-dia">Dia</label><input type="date" id="b-dia" required></div>
+        <div><label class="lb" for="b-das">Das</label><input type="time" id="b-das" value="08:00" step="1800" required></div>
+        <div><label class="lb" for="b-ate">Até</label><input type="time" id="b-ate" value="18:00" step="1800" required></div>
+        <div class="full"><label class="lb" for="b-mot">Motivo</label><input id="b-mot" maxlength="80" placeholder="Ex.: feriado"></div>
+        <button class="btn btn-navy full" type="submit">Bloquear</button>
+      </form>
+      <div class="blq-list" id="blq-list"></div>
+    </details>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const API = {
+  url: 'https://vghrelqoulsgemxtdlrv.supabase.co/rest/v1/rpc/',
+  chave: 'sb_publishable_gQK-mgpyvRFu0KPPJripkA_ssPWfT_S'
+};
+async function rpc(fn, args){
+  const r = await fetch(API.url + fn, {method:'POST', headers:{'apikey':API.chave, 'Content-Type':'application/json'}, body:JSON.stringify(args)});
+  const t = await r.text(); const d = t ? JSON.parse(t) : null;
+  if(!r.ok) throw new Error((d && d.message) || 'Falha de conexão.');
+  return d;
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(()=>t.hidden = true, 2600); };
+const hojeSP = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const somaDias = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n*864e5).toISOString().slice(0,10);
+const diaLongo = iso => new Date(iso + 'T12:00').toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'long'});
+
+/* o código fica só nesta aba do navegador (some ao fechar) */
+let PIN = null;
+try{ PIN = sessionStorage.getItem('damiao_pin'); }catch(e){}
+
+let periodo = 'hoje', dados = [];
+function intervalo(){
+  const h = hojeSP();
+  if($('f-dia').value) return [$('f-dia').value, $('f-dia').value];
+  return {hoje:[h,h], amanha:[somaDias(h,1),somaDias(h,1)], semana:[h,somaDias(h,6)], mes:[h,somaDias(h,29)]}[periodo];
+}
+
+async function entrar(pin){
+  $('btn-entrar').disabled = true; $('login-err').textContent = '';
+  try{
+    const h = hojeSP();
+    await rpc('damiao_admin_lista', {p_pin:pin, p_de:h, p_ate:h});
+    PIN = pin; try{ sessionStorage.setItem('damiao_pin', pin); }catch(e){}
+    $('tela-login').hidden = true; $('tela-painel').hidden = false; $('who').hidden = false;
+    carregar(); carregarBloqueios();
+  }catch(err){
+    $('login-err').textContent = err.message;
+    try{ sessionStorage.removeItem('damiao_pin'); }catch(e){}
+  }finally{ $('btn-entrar').disabled = false; }
+}
+$('f-login').addEventListener('submit', e=>{ e.preventDefault(); const p = $('pin').value.trim().toUpperCase(); if(p) entrar(p); });
+$('sair').addEventListener('click', ()=>{ try{ sessionStorage.removeItem('damiao_pin'); }catch(e){} location.reload(); });
+
+async function carregar(){
+  const [de, ate] = intervalo();
+  try{
+    dados = await rpc('damiao_admin_lista', {p_pin:PIN, p_de:de, p_ate:ate});
+    $('upd').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    desenhar();
+  }catch(err){ toast(err.message); }
+}
+function desenhar(){
+  const loja = +$('f-loja').value, st = $('f-st').value;
+  const lista = dados.filter(a => (!loja || a.loja_id === loja) &&
+    (st === 'todos' || (st === 'ativos' ? (a.status === 'pendente' || a.status === 'confirmado') : a.status === st)));
+  const ativos = dados.filter(a => a.status !== 'cancelado');
+  $('n-total').textContent = ativos.length;
+  $('n-pend').textContent = dados.filter(a => a.status === 'pendente').length;
+  $('n-conf').textContent = dados.filter(a => a.status === 'confirmado').length;
+  $('n-l1').textContent = ativos.filter(a=>a.loja_id===1).length + ' / ' + ativos.filter(a=>a.loja_id===2).length;
+  if(!lista.length){ $('lista').innerHTML = '<div class="vazio">Nenhum agendamento nesse período.</div>'; return; }
+  const porDia = {};
+  lista.forEach(a => (porDia[a.dia] = porDia[a.dia] || []).push(a));
+  $('lista').innerHTML = Object.keys(porDia).sort().map(d =>
+    '<div class="dia"><h2>' + esc(diaLongo(d)) + '</h2>' + porDia[d].map(a => {
+      const tel = a.telefone.length <= 11 ? '55' + a.telefone : a.telefone;
+      const msg = 'Ola, ' + a.nome.split(' ')[0] + '! Aqui e da Damiao Alfa Pneus. Seu agendamento de ' + a.servico + ' em ' + diaLongo(a.dia) + ' as ' + a.hora + ' esta confirmado. Te esperamos!';
+      return '<div class="ag ' + a.status + '">' +
+        '<div class="hr">' + a.hora + '<small>até ' + a.fim + '</small></div>' +
+        '<div class="inf"><b><span class="loja-tag' + (a.loja_id===2?' l2':'') + '">L' + a.loja_id + '</span>' + esc(a.nome) + '<span class="st ' + a.status + '">' + a.status + '</span></b>' +
+        '<span>' + esc(a.servico) + ' · ' + esc(a.carro) + '</span>' +
+        (a.obs ? '<em>“' + esc(a.obs) + '”</em>' : '') + '</div>' +
+        '<div class="acts">' +
+          '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(msg) + '">WhatsApp</a>' +
+          (a.status === 'pendente' ? '<button class="btn btn-navy btn-sm" data-id="' + a.id + '" data-s="confirmado">Confirmar</button>' : '') +
+          (a.status === 'confirmado' ? '<button class="btn btn-navy btn-sm" data-id="' + a.id + '" data-s="concluido">Concluir</button>' : '') +
+          (a.status !== 'cancelado' && a.status !== 'concluido' ? '<button class="btn btn-ghost btn-sm" data-id="' + a.id + '" data-s="cancelado">Cancelar</button>' : '') +
+          (a.status === 'cancelado' ? '<button class="btn btn-ghost btn-sm" data-id="' + a.id + '" data-s="pendente">Reativar</button>' : '') +
+        '</div></div>';
+    }).join('') + '</div>').join('');
+}
+$('lista').addEventListener('click', async e=>{
+  const b = e.target.closest('button[data-id]'); if(!b) return;
+  if(b.dataset.s === 'cancelado' && !confirm('Cancelar este agendamento? O horário volta a ficar livre no site.')) return;
+  b.disabled = true;
+  try{ await rpc('damiao_admin_status', {p_pin:PIN, p_id:b.dataset.id, p_status:b.dataset.s}); toast('Agendamento ' + b.dataset.s + '.'); carregar(); }
+  catch(err){ toast(err.message); b.disabled = false; }
+});
+$('periodo').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  periodo = b.dataset.p; $('f-dia').value = '';
+  $('periodo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x === b));
+  carregar();
+});
+$('f-dia').addEventListener('change', ()=>{ $('periodo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', false)); carregar(); });
+$('f-loja').addEventListener('change', desenhar);
+$('f-st').addEventListener('change', desenhar);
+$('atualizar').addEventListener('click', ()=>{ carregar(); carregarBloqueios(); });
+setInterval(()=>{ if(PIN && !document.hidden) carregar(); }, 60000);
+
+/* bloqueios */
+$('b-dia').min = hojeSP();
+async function carregarBloqueios(){
+  try{
+    const l = await rpc('damiao_admin_bloqueios', {p_pin:PIN});
+    $('blq-list').innerHTML = l.length ? l.map(b =>
+      '<div><span><b>' + esc(diaLongo(b.dia)) + '</b>, ' + b.das + ' às ' + b.ate + ' · ' + (b.loja_id ? 'Loja ' + b.loja_id : 'As duas lojas') + (b.motivo ? ' · ' + esc(b.motivo) : '') + '</span>' +
+      '<button class="btn btn-ghost btn-sm" data-b="' + b.id + '">Remover</button></div>').join('')
+      : '<div><span>Nenhum bloqueio ativo.</span></div>';
+  }catch(err){ toast(err.message); }
+}
+$('f-blq').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if($('b-ate').value <= $('b-das').value){ toast('O horário final precisa ser depois do inicial.'); return; }
+  try{
+    await rpc('damiao_admin_bloquear', {p_pin:PIN, p_loja: $('b-loja').value ? +$('b-loja').value : null, p_dia:$('b-dia').value, p_das:$('b-das').value, p_ate:$('b-ate').value, p_motivo:$('b-mot').value});
+    toast('Horário bloqueado.'); $('b-mot').value = ''; carregarBloqueios();
+  }catch(err){ toast(err.message); }
+});
+$('blq-list').addEventListener('click', async e=>{
+  const b = e.target.closest('button[data-b]'); if(!b) return;
+  try{ await rpc('damiao_admin_desbloquear', {p_pin:PIN, p_id:+b.dataset.b}); toast('Bloqueio removido.'); carregarBloqueios(); }
+  catch(err){ toast(err.message); }
+});
+
+if(PIN) entrar(PIN);
+</script>
+</body>
+</html>

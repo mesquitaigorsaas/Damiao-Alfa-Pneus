@@ -30,12 +30,28 @@ As duas frases de avaliação na página foram copiadas do Google Maps.
 6. **Abas das duas lojas** com mapa, rota, telefone e formas de pagamento.
 7. SEO local com JSON-LD `TireShop` das duas lojas (nota, horário, endereço, geolocalização).
 
-## Próxima fase (banco de dados)
+## Agendamento com horários livres (banco de dados)
 
-O formulário de agendamento já coleta os campos de uma tabela de agendamentos
-(`loja, nome, carro, servico, dia, periodo, obs`). Para ligar ao banco, basta trocar o
-`abrirZap(...)` do submit em `#form-ag` por um `insert` (por exemplo no Supabase) e criar um
-painel para a loja confirmar os horários.
+O formulário de agendamento mostra só os horários livres e reserva na hora.
+
+- **Banco:** Supabase, projeto `Minha Central` (o plano grátis só permite 2 projetos ativos), em tabelas
+  separadas com prefixo `damiao_`: `damiao_lojas`, `damiao_servicos`, `damiao_agendamentos`,
+  `damiao_bloqueios`, `damiao_config`. Para mover para um projeto próprio, basta recriar as tabelas e
+  trocar `API.url` e `API.chave` em `index.html` e `painel.html`.
+- **Segurança:** ninguém lê as tabelas direto. O site só chama as funções `damiao_horarios` e
+  `damiao_agendar`. As funções `damiao_admin_*` exigem o código de acesso, que fica no banco só como hash.
+- **Regras (valores iniciais, ajustáveis no banco):**
+  - 2 carros ao mesmo tempo por loja (`damiao_lojas.capacidade`).
+  - Horários a cada 30 min. Seg a sex 8h–12h e 13h–18h, sáb 8h–12h, domingo fechado.
+  - Duração: alinhamento/pneus/ar/outro 1h, freios 1h30, suspensão e revisão 2h, bateria e óleo 30 min
+    (`damiao_servicos.duracao_min`).
+  - Só aceita horários a partir de 30 min no futuro e até 60 dias à frente.
+  - Máximo de 3 agendamentos em aberto por WhatsApp.
+  - Agendamento entra como **pendente** até a loja confirmar no painel.
+- **Painel da loja:** `painel.html` (https://mesquitaigorsaas.github.io/Damiao-Alfa-Pneus/painel.html).
+  Entra com o código do arquivo `CODIGO-PAINEL.txt`, que fica só no computador (não vai para o GitHub).
+  No painel: ver agendamentos por dia/semana/mês e por loja, confirmar, concluir, cancelar, mandar
+  WhatsApp de confirmação para o cliente e bloquear horários (feriado, rampa parada…).
 
 ## Confirmar com o cliente antes de publicar
 

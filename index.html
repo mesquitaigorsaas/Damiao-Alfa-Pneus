@@ -517,6 +517,22 @@ footer{background:var(--silver);color:var(--mute);border-top:4px solid var(--nav
 .to-top{background:#fff;color:var(--navy)}
 .to-top:hover{color:#fff}
 @media(max-width:800px){.mbar{background:rgba(255,255,255,.96)}}
+
+/* ---------- horários livres + confirmação ---------- */
+[hidden]{display:none!important}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.5rem;min-height:52px}
+.slot{border:1.5px solid var(--line-2);background:#fff;color:var(--navy);border-radius:10px;padding:.65rem .3rem;font-weight:700;font-size:.95rem;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.slot:hover{border-color:var(--navy);transform:translateY(-1px)}
+.slot[aria-checked="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.slots-msg{grid-column:1/-1;color:var(--mute);font-size:.9rem;padding:.8rem 1rem;border:1.5px dashed var(--line-2);border-radius:12px;background:#fff}
+.slots-msg a{color:var(--red);font-weight:700;text-decoration:underline}
+#ag-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.ag-ok{text-align:center;padding:1rem 0 .4rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.ag-ok-ic{width:72px;height:72px;border-radius:50%;background:rgba(24,165,88,.12);color:var(--ok);display:grid;place-items:center;animation:pop .45s var(--ease)}
+.ag-ok-ic svg{width:36px;height:36px}
+.ag-ok p{color:var(--txt);line-height:1.6}
+.ag-ok p small{color:var(--mute)}
+.ag-ok .btn{width:100%;margin-top:0;white-space:normal}
 </style>
 </head>
 <body>
@@ -869,40 +885,48 @@ footer{background:var(--silver);color:var(--mute);border-top:4px solid var(--nav
     <div class="reveal">
       <span class="tag">Agendamento</span>
       <h2 style="margin-top:1rem">Marque o horário <span class="red">e chegue na sua vez.</span></h2>
-      <p style="margin-top:1.2rem;color:var(--mute);font-size:1.08rem">Escolha a loja, o serviço e o melhor dia. A mensagem sai pronta para o WhatsApp e a equipe confirma o horário com você.</p>
+      <p style="margin-top:1.2rem;color:var(--mute);font-size:1.08rem">Escolha a loja, o serviço e o dia. Aparecem só os horários que ainda estão livres, e o seu fica reservado na hora.</p>
       <ol class="steps">
         <li><i>1</i><div><b>Escolha a loja e o serviço</b><span>Jardim São Lucas ou Jardim São Carlos.</span></div></li>
-        <li><i>2</i><div><b>Diga o carro e o dia</b><span>Segunda a sexta das 8h às 18h, sábado das 8h às 12h.</span></div></li>
-        <li><i>3</i><div><b>Receba a confirmação</b><span>A loja responde pelo WhatsApp com o horário.</span></div></li>
+        <li><i>2</i><div><b>Escolha o dia e um horário livre</b><span>Segunda a sexta das 8h às 18h, sábado das 8h às 12h.</span></div></li>
+        <li><i>3</i><div><b>Pronto, horário reservado</b><span>A loja confirma pelo WhatsApp.</span></div></li>
       </ol>
     </div>
 
     <form class="form reveal d1" id="form-ag" novalidate>
       <h3>Agendar serviço</h3>
       <p>Leva menos de 1 minuto.</p>
-      <div class="fields">
+      <div class="fields" id="ag-campos">
         <div class="field full"><span>Loja</span>
           <div class="units-pick">
-            <label><input type="radio" name="loja" value="Loja 1 - Jardim Sao Lucas (Av. Lincoln Westin da Silveira, 641)" checked><div><b>Loja 1 · São Lucas</b><small>Av. Lincoln Westin da Silveira, 641</small></div></label>
-            <label><input type="radio" name="loja" value="Loja 2 - Jardim Sao Carlos (Av. Governador Valadares, 997)"><div><b>Loja 2 · São Carlos</b><small>Av. Governador Valadares, 997</small></div></label>
+            <label><input type="radio" name="loja" value="1" checked><div><b>Loja 1 · São Lucas</b><small>Av. Lincoln Westin da Silveira, 641</small></div></label>
+            <label><input type="radio" name="loja" value="2"><div><b>Loja 2 · São Carlos</b><small>Av. Governador Valadares, 997</small></div></label>
           </div>
         </div>
-        <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Ex.: Ana"></div>
-        <div class="field"><label for="f-carro">Carro e ano</label><input id="f-carro" name="carro" placeholder="Ex.: HB20 2020"></div>
-        <div class="field full"><label for="f-serv">Serviço</label>
+        <div class="field"><label for="f-serv">Serviço</label>
           <select id="f-serv" name="serv">
-            <option>Alinhamento e balanceamento</option><option>Pneus novos</option><option>Suspensão</option><option>Freios</option><option>Bateria</option><option>Troca de óleo e filtros</option><option>Revisão preventiva (+80 itens)</option><option>Higienização do ar-condicionado</option><option>Outro / não sei</option>
+            <option value="alinhamento">Alinhamento e balanceamento (1h)</option><option value="pneus">Pneus novos (1h)</option><option value="suspensao">Suspensão (2h)</option><option value="freios">Freios (1h30)</option><option value="bateria">Bateria (30 min)</option><option value="oleo">Troca de óleo e filtros (30 min)</option><option value="revisao">Revisão preventiva +80 itens (2h)</option><option value="ar">Higienização do ar-condicionado (1h)</option><option value="outro">Outro / não sei (1h)</option>
           </select>
         </div>
-        <div class="field"><label for="f-dia">Dia preferido</label><input id="f-dia" name="dia" type="date"></div>
-        <div class="field"><label for="f-per">Período</label>
-          <select id="f-per" name="per"><option>Manhã</option><option>Tarde</option></select>
+        <div class="field"><label for="f-dia">Dia</label><input id="f-dia" name="dia" type="date"></div>
+        <div class="field full"><span>Horários livres</span>
+          <div class="slots" id="ag-slots" role="radiogroup" aria-label="Horários livres"><p class="slots-msg">Escolha um dia para ver os horários.</p></div>
         </div>
-        <div class="field full"><label for="f-obs">Observação (opcional)</label><textarea id="f-obs" name="obs" placeholder="Ex.: o carro está puxando para a direita depois de um buraco"></textarea></div>
+        <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Ex.: Ana"></div>
+        <div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(35) 99999-9999"></div>
+        <div class="field full"><label for="f-carro">Carro e ano</label><input id="f-carro" name="carro" maxlength="80" placeholder="Ex.: HB20 2020"></div>
+        <div class="field full"><label for="f-obs">Observação (opcional)</label><textarea id="f-obs" name="obs" maxlength="500" placeholder="Ex.: o carro está puxando para a direita depois de um buraco"></textarea></div>
       </div>
-      <span class="warn-msg" id="ag-warn"></span>
-      <button class="btn btn-zap btn-lg" type="submit" data-ev="form_agendar"><svg><use href="#i-zap"/></svg> Enviar agendamento</button>
-      <span class="hint">Nada fica salvo aqui: o formulário só monta a mensagem no seu WhatsApp.</span>
+      <span class="warn-msg" id="ag-warn" role="alert"></span>
+      <button class="btn btn-red btn-lg" type="submit" id="ag-btn" data-ev="form_agendar"><svg><use href="#i-cal"/></svg> Reservar horário</button>
+      <span class="hint" id="ag-hint">Seu horário fica reservado assim que você confirmar.</span>
+      <div class="ag-ok" id="ag-ok" hidden>
+        <div class="ag-ok-ic"><svg><use href="#i-check"/></svg></div>
+        <h3>Horário reservado!</h3>
+        <p id="ag-resumo"></p>
+        <a class="btn btn-zap btn-lg" id="ag-zap" href="#" target="_blank" rel="noopener" data-ev="agendado_zap"><svg><use href="#i-zap"/></svg> Avisar a loja no WhatsApp</a>
+        <button class="btn btn-ghost" type="button" id="ag-novo">Fazer outro agendamento</button>
+      </div>
     </form>
   </div>
 </section>
@@ -1205,38 +1229,90 @@ function calc(){
 }
 calc();
 
-/* ============ AGENDAMENTO ============ */
+/* ============ AGENDAMENTO (horários livres do banco de dados) ============ */
+const API = {
+  url: 'https://vghrelqoulsgemxtdlrv.supabase.co/rest/v1/rpc/',
+  chave: 'sb_publishable_gQK-mgpyvRFu0KPPJripkA_ssPWfT_S'   // chave pública: só chama as funções liberadas
+};
+async function rpc(fn, args){
+  const r = await fetch(API.url + fn, {method:'POST', headers:{'apikey':API.chave, 'Content-Type':'application/json'}, body:JSON.stringify(args)});
+  const txt = await r.text(); const data = txt ? JSON.parse(txt) : null;
+  if(!r.ok) throw new Error((data && data.message) || 'Falha de conexão.');
+  return data;
+}
+const fAg = document.getElementById('form-ag');
 const fDia = document.getElementById('f-dia');
-const hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
-fDia.min = hoje.toISOString().slice(0,10);
+const slotsBox = document.getElementById('ag-slots');
 const warn = document.getElementById('ag-warn');
-fDia.addEventListener('change', ()=>{
-  const domingo = fDia.value && new Date(fDia.value + 'T12:00').getDay() === 0;
-  warn.textContent = domingo ? 'As lojas não abrem aos domingos. Escolha outro dia.' : '';
-  warn.classList.toggle('show', !!domingo);
-});
-document.getElementById('form-ag').addEventListener('submit', e=>{
-  e.preventDefault();
-  const f = e.target;
-  if(!f.carro.value.trim()){ f.carro.focus(); f.carro.placeholder = 'Qual é o carro?'; return; }
-  let dia = 'a combinar';
-  if(f.dia.value){
-    const d = new Date(f.dia.value + 'T12:00');
-    if(d.getDay() === 0){ fDia.focus(); return; }
-    dia = d.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit'});
+const agBtn = document.getElementById('ag-btn');
+const hojeSP = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+fDia.min = hojeSP;
+fDia.max = new Date(Date.parse(hojeSP + 'T12:00') + 60*864e5).toISOString().slice(0,10);
+let horaEscolhida = null, pedido = 0;
+const aviso = msg => { warn.textContent = msg || ''; warn.classList.toggle('show', !!msg); };
+const lojaSel = () => +fAg.querySelector('[name=loja]:checked').value;
+
+async function carregarHorarios(){
+  horaEscolhida = null; aviso('');
+  if(!fDia.value){ slotsBox.innerHTML = '<p class="slots-msg">Escolha um dia para ver os horários.</p>'; return; }
+  if(new Date(fDia.value + 'T12:00').getDay() === 0){ slotsBox.innerHTML = '<p class="slots-msg">As lojas não abrem aos domingos. Escolha outro dia.</p>'; return; }
+  const meu = ++pedido;
+  slotsBox.innerHTML = '<p class="slots-msg">Buscando horários livres…</p>';
+  try{
+    const lista = await rpc('damiao_horarios', {p_loja: lojaSel(), p_servico: fAg.serv.value, p_dia: fDia.value});
+    if(meu !== pedido) return;   // o cliente já mudou a escolha
+    slotsBox.innerHTML = lista.length
+      ? lista.map(h=>'<button type="button" class="slot" role="radio" aria-checked="false" data-h="'+h.hora+'">'+h.hora+'</button>').join('')
+      : '<p class="slots-msg">Não há horários livres nesse dia para esse serviço. Tente outro dia.</p>';
+  }catch(err){
+    if(meu !== pedido) return;
+    slotsBox.innerHTML = '<p class="slots-msg">Não conseguimos carregar os horários agora. <a href="'+zapUrl('Ola! Quero agendar um horario na Damiao Alfa Pneus.')+'" target="_blank" rel="noopener">Agende pelo WhatsApp</a>.</p>';
   }
-  const sab = f.dia.value && new Date(f.dia.value + 'T12:00').getDay() === 6;
-  const linhas = [
-    'Ola! Quero agendar pelo site da Damiao Alfa Pneus.',
-    f.nome.value.trim() && 'Nome: ' + f.nome.value.trim(),
-    'Loja: ' + f.loja.value,
-    'Carro: ' + f.carro.value.trim(),
-    'Servico: ' + f.serv.value,
-    'Dia: ' + dia + ' - ' + (sab ? 'Manha' : f.per.value),
-    f.obs.value.trim() && 'Obs.: ' + f.obs.value.trim()
-  ].filter(Boolean);
-  track('form_agendar');
-  abrirZap(linhas.join('\n'));
+}
+slotsBox.addEventListener('click', e=>{
+  const b = e.target.closest('.slot'); if(!b) return;
+  slotsBox.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-checked', s === b));
+  horaEscolhida = b.dataset.h; aviso('');
+});
+fDia.addEventListener('change', carregarHorarios);
+fAg.serv.addEventListener('change', carregarHorarios);
+fAg.querySelectorAll('[name=loja]').forEach(r=>r.addEventListener('change', carregarHorarios));
+
+fAg.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const f = fAg, tel = f.tel.value.replace(/\D/g,'');
+  if(!fDia.value){ aviso('Escolha o dia.'); fDia.focus(); return; }
+  if(!horaEscolhida){ aviso('Escolha um dos horários livres.'); slotsBox.scrollIntoView({block:'center'}); return; }
+  if(f.nome.value.trim().length < 2){ aviso('Informe seu nome.'); f.nome.focus(); return; }
+  if(tel.length < 10){ aviso('Informe seu WhatsApp com DDD.'); f.tel.focus(); return; }
+  if(f.carro.value.trim().length < 2){ aviso('Informe o carro.'); f.carro.focus(); return; }
+  agBtn.disabled = true; agBtn.lastChild.textContent = ' Reservando…';
+  try{
+    const id = await rpc('damiao_agendar', {
+      p_loja: lojaSel(), p_servico: f.serv.value, p_dia: fDia.value, p_hora: horaEscolhida,
+      p_nome: f.nome.value.trim(), p_telefone: tel, p_carro: f.carro.value.trim(), p_obs: f.obs.value.trim() || null
+    });
+    track('form_agendar');
+    const loja = f.querySelector('[name=loja]:checked').nextElementSibling.querySelector('b').textContent;
+    const diaTxt = new Date(fDia.value + 'T12:00').toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'2-digit'});
+    const serv = f.serv.options[f.serv.selectedIndex].text.replace(/ \(.*\)$/,'');
+    const cod = String(id).slice(0,8).toUpperCase();
+    document.getElementById('ag-resumo').innerHTML = '<b>' + serv + '</b><br>' + diaTxt + ', às ' + horaEscolhida + '<br>' + loja + '<br><small>Código: ' + cod + '</small>';
+    document.getElementById('ag-zap').href = zapUrl('Ola! Acabei de agendar pelo site.\nCodigo: ' + cod + '\nServico: ' + serv + '\nDia: ' + diaTxt + ' as ' + horaEscolhida + '\nLoja: ' + loja + '\nNome: ' + f.nome.value.trim() + '\nCarro: ' + f.carro.value.trim());
+    ['ag-campos','ag-btn','ag-hint','ag-warn'].forEach(i=>document.getElementById(i).hidden = true);
+    fAg.querySelector('h3').hidden = true; fAg.querySelector('h3 + p').hidden = true;
+    document.getElementById('ag-ok').hidden = false;
+  }catch(err){
+    aviso(err.message); carregarHorarios();
+  }finally{
+    agBtn.disabled = false; agBtn.lastChild.textContent = ' Reservar horário';
+  }
+});
+document.getElementById('ag-novo').addEventListener('click', ()=>{
+  document.getElementById('ag-ok').hidden = true;
+  ['ag-campos','ag-btn','ag-hint','ag-warn'].forEach(i=>document.getElementById(i).hidden = false);
+  fAg.querySelector('h3').hidden = false; fAg.querySelector('h3 + p').hidden = false;
+  fAg.obs.value = ''; carregarHorarios();
 });
 
 /* ============ RODA QUE GIRA COM A ROLAGEM ============ */

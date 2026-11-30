@@ -1,3 +1,7 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# codigo de acesso do painel (nao vai para o GitHub)
+CODIGO-PAINEL.txt
+.claude/
