@@ -411,8 +411,11 @@ footer{background:#060607;color:var(--mute);padding:3.5rem 0 3rem;font-size:.9re
    ============================================================ */
 body{background:var(--silver) fixed;background-color:#DCDCDC}
 h1,h2,h3,h4{color:var(--navy)}
-.logo img{height:58px;width:auto;border-radius:8px;box-shadow:0 6px 18px -8px rgba(31,61,106,.45),0 0 0 1px rgba(255,255,255,.6)}
-@media(max-width:520px){.logo img{height:46px}}
+.logo img{height:52px;width:auto;filter:drop-shadow(0 3px 6px rgba(31,61,106,.22))}
+@media(max-width:520px){.logo img{height:40px}}
+/* logo em destaque no topo do hero */
+.hero-logo{display:block;width:min(100%,500px);height:auto;margin-bottom:1.6rem;filter:drop-shadow(0 14px 22px rgba(31,61,106,.28))}
+@media(max-width:920px){.hero-logo{width:min(100%,420px);margin-inline:auto}}
 .calc-in{align-items:start}
 header{background:rgba(238,238,238,.72)}
 header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rgba(31,61,106,.6)}
@@ -503,12 +506,12 @@ header.scrolled{background:rgba(242,242,242,.94);box-shadow:0 10px 30px -24px rg
 .final .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 .final .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 
-footer{background:var(--navy);color:#C5CFE0;border-top:0}
-.foot h4{color:#fff}
-.foot .logo{display:inline-flex;background:var(--silver);padding:.45rem .8rem;border-radius:14px}
-.foot .logo img{height:50px;mix-blend-mode:normal}
-.foot a:hover{color:#fff}
-.copy{color:#9DAACC;border-color:rgba(255,255,255,.12)}
+/* rodapé prata, como o fundo da logo */
+footer{background:rgba(255,255,255,.5);color:var(--mute);border-top:4px solid var(--navy)}
+.foot h4{color:var(--navy)}
+.foot .logo img{height:64px}
+.foot a:hover{color:var(--red)}
+.copy{color:var(--mute-2);border-color:var(--line)}
 
 .to-top{background:#fff;color:var(--navy)}
 .to-top:hover{color:#fff}
@@ -548,7 +551,7 @@ footer{background:var(--navy);color:#C5CFE0;border-top:0}
 <!-- ================= HEADER ================= -->
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="logo" aria-label="Damião Alfa Pneus — início"><img src="assets/logo.png" alt="Damião Alfa Pneus" width="338" height="119"></a>
+    <a href="#top" class="logo" aria-label="Damião Alfa Pneus — início"><img src="assets/logo-transparente.png" alt="Damião Alfa Pneus" width="313" height="66"></a>
     <ul>
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#diagnostico">Diagnóstico</a></li>
@@ -579,6 +582,7 @@ footer{background:var(--navy);color:#C5CFE0;border-top:0}
 <section class="hero">
   <div class="wrap hero-in">
     <div>
+      <img class="hero-logo reveal" src="assets/logo-transparente.png" alt="Damião Alfa Pneus" width="313" height="66">
       <span class="pill reveal"><b>DESDE 1986</b> 2 lojas em Alfenas/MG</span>
       <h1 class="reveal d1">Estabilidade<br><span class="out">e segurança</span><br>em cada <span class="red">km.</span></h1>
       <p class="lead reveal d2">
@@ -969,7 +973,7 @@ footer{background:var(--navy);color:#C5CFE0;border-top:0}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#top" class="logo"><img src="assets/logo.png" alt="Damião Alfa Pneus" width="338" height="119" loading="lazy"></a>
+        <a href="#top" class="logo"><img src="assets/logo-transparente.png" alt="Damião Alfa Pneus" width="313" height="66" loading="lazy"></a>
         <p>Especialistas em estabilidade e segurança. Pneus, suspensão, alinhamento e balanceamento em Alfenas/MG desde 1986.</p>
       </div>
       <div>

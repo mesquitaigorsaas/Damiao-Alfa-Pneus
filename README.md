@@ -40,7 +40,7 @@ painel para a loja confirmar os horários.
 ## Confirmar com o cliente antes de publicar
 
 1. Se o WhatsApp (35) 98871-7282 atende as **duas** lojas (a Loja 2 só tem telefone fixo público).
-2. **Logo**: a logo oficial está em `assets/logo.png` (cabeçalho e rodapé).
+2. **Logo**: `assets/logo.png` é o arquivo original; o site usa `assets/logo-transparente.png` (sem fundo, margens cortadas) no topo, em destaque no início da página e no rodapé.
 3. **Fotos reais** das lojas e da equipe deixam a página ainda mais forte.
 4. **E-mail** alfapneusmg@hotmail.com (citado no Facebook e no Portal da Transparência).
 5. **Domínio**: troque `damiaoalfapneus.com.br` no canonical e nas tags `og:`.
